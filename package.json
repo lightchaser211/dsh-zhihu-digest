@@ -1,0 +1,75 @@
+{
+  "name": "dsh-zhihu-digest",
+  "version": "2.5.0",
+  "description": "Zhihu collection digest for DeepSeek Harness: one-click login opens a real browser window (scan QR with the phone or use your password, no F12/DevTools); expand any collection to inspect each item's title and summary, tick specific articles or whole collections, and let your agent write a knowledge-map / viewpoint-spectrum / action-list reading report in brief, normal or detailed length; old reports can be deleted one by one or cleared from disk with storage usage shown; an immutable content safety policy screens every report and cited-article answer before generation.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "zhihu",
+    "collections",
+    "digest",
+    "report",
+    "agent"
+  ],
+  "license": "MIT",
+  "author": "H X (二十六画生)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lightchaser211/dsh-zhihu-digest.git"
+  },
+  "homepage": "https://github.com/lightchaser211/dsh-zhihu-digest#readme",
+  "bugs": {
+    "url": "https://github.com/lightchaser211/dsh-zhihu-digest/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "scripts",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "screenshots.json",
+    "assets"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.1",
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "scripts": {
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:client": "node scripts/client-smoke.mjs",
+    "check": "node scripts/check-release.mjs .",
+    "check:live": "node scripts/live-check.mjs"
+  }
+}

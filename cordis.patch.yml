@@ -1,0 +1,4 @@
+- insert:
+    - id: zhihu-digest
+      name: dsh-zhihu-digest
+      config: {}
