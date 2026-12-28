@@ -60,7 +60,7 @@ window.__ModuleLoader__.load({
         "user.you": "you",
         "user.unknown": "Zhihu user",
         "collections.title": "Choose collections",
-        "collections.hint": "Tick collections to read, or expand one to pick individual items; the total appears below.",
+        "collections.hint": "Tick collections to read, or expand one to pick individual items; the total appears below. Columns are picked in the next section.",
         "collections.refresh": "Refresh",
         "collections.refreshing": "Refreshing…",
         "collections.selectAll": "Select all",
@@ -164,8 +164,8 @@ window.__ModuleLoader__.load({
         "err.msg.signature": "That login method needs a signature and is not supported.",
         "err.userMissing": "Enter a username or profile URL first.",
         "err.userMissingFix": "For example zhihu, or https://www.zhihu.com/people/zhihu.",
-        "err.noCollections": "Select at least one collection first.",
-        "err.noCollectionsFix": "Tick a collection under Choose collections, then generate; if the list is empty, try another user or refresh.",
+        "err.noCollections": "Select at least one collection or column first.",
+        "err.noCollectionsFix": "Tick a collection or column first, then generate; if the list is empty, try another user or refresh.",
         "err.reportFix": "Go back to Collections and confirm the selection, then retry; if it still fails, log in again or paste a Cookie.",
         "err.cookieShort": "That cookie looks too short to be complete.",
         "err.cookieShortFix": "Copy the whole Cookie header (it is usually long) and paste it again.",
@@ -277,7 +277,26 @@ window.__ModuleLoader__.load({
         "feedback.idLabel": "Zhihu ID",
         "feedback.versionLabel": "Plugin version: {v}",
         "feedback.unknown": "unknown",
-        "feedback.loading": "Loading feedback info…"
+        "feedback.loading": "Loading feedback info…",
+        "sources.selectedDetailed": "{c} sources · {n} items selected",
+        "columns.title": "Choose columns (followed / saved)",
+        "columns.hint": "Your followed columns plus column links you saved on this machine. Tick a whole column or expand it to pick individual items. For another user, only their followed public columns are listed.",
+        "columns.addPlaceholder": "Paste a column URL or a column id like c_123",
+        "columns.add": "Save column",
+        "columns.adding": "Saving…",
+        "columns.addHint": "Zhihu has no API for a list of saved columns, so column links you paste are stored in this machine's local preferences and appear next time.",
+        "columns.loading": "Loading followed columns…",
+        "columns.empty": "No followed or saved columns yet",
+        "columns.emptyHint": "Make sure this account follows columns, or paste a column link above to save it on this machine.",
+        "columns.untitled": "Untitled column",
+        "columns.countUnknown": "Count unknown",
+        "columns.savedTag": "Saved locally",
+        "columns.removeSaved": "Remove saved",
+        "columns.pickAll": "Select all in this column",
+        "columns.pickNone": "Clear this column",
+        "columns.selectedDetailed": "{c} columns · {n} items selected",
+        "columns.invalid": "Could not recognise this column link or id.",
+        "columns.invalidFix": "Paste a column link like https://zhuanlan.zhihu.com/c_123456, or c_123456 / a numeric column id."
       },
       "zh": {
         "title": "知乎收藏夹阅读报告",
@@ -328,7 +347,7 @@ window.__ModuleLoader__.load({
         "user.you": "你",
         "user.unknown": "知乎用户",
         "collections.title": "选择收藏夹",
-        "collections.hint": "勾选要读的收藏夹，或展开收藏夹逐篇挑选文章；篇数合计会显示在下方。",
+        "collections.hint": "勾选要读的收藏夹，或展开收藏夹逐篇挑选文章；篇数合计会显示在下方。专栏在下一栏单独选择。",
         "collections.refresh": "刷新",
         "collections.refreshing": "正在刷新…",
         "collections.selectAll": "全选",
@@ -432,8 +451,8 @@ window.__ModuleLoader__.load({
         "err.msg.signature": "该登录方式需要签名，暂不支持。",
         "err.userMissing": "先输入用户名或主页链接。",
         "err.userMissingFix": "例如输入 zhihu，或粘贴 https://www.zhihu.com/people/zhihu。",
-        "err.noCollections": "先勾选至少一个收藏夹。",
-        "err.noCollectionsFix": "在「选择收藏夹」里勾选后再生成；没有收藏夹时换一个人或刷新。",
+        "err.noCollections": "先勾选至少一个收藏夹或专栏。",
+        "err.noCollectionsFix": "在「选择收藏夹」或「选择专栏」里勾选后再生成；没有内容时换一个人或刷新。",
         "err.reportFix": "回到「选夹」确认选择有效，再重试；若仍失败，重新一键登录或粘贴 Cookie。",
         "err.cookieShort": "Cookie 太短了，可能没有粘贴完整。",
         "err.cookieShortFix": "复制请求头里整段 Cookie（通常很长），再粘贴。",
@@ -545,10 +564,28 @@ window.__ModuleLoader__.load({
         "feedback.idLabel": "知乎 ID",
         "feedback.versionLabel": "插件版本：{v}",
         "feedback.unknown": "未知",
-        "feedback.loading": "反馈信息加载中…"
+        "feedback.loading": "反馈信息加载中…",
+        "sources.selectedDetailed": "已选 {c} 个来源 · 共 {n} 篇",
+        "columns.title": "选择专栏（关注 / 收藏）",
+        "columns.hint": "这里列出你关注的专栏，以及你手动收藏到本机的专栏链接；可整列勾选，或展开逐篇挑选。切到他人主页时只列出对方关注的公开专栏。",
+        "columns.addPlaceholder": "粘贴专栏首页链接或 c_ 开头的专栏 id",
+        "columns.add": "收藏专栏",
+        "columns.adding": "正在保存…",
+        "columns.addHint": "知乎接口不提供“收藏的专栏”清单，所以这里把你粘贴的专栏链接保存在本机偏好里，下次直接出现。",
+        "columns.loading": "正在读取关注的专栏…",
+        "columns.empty": "还没有关注或收藏任何专栏",
+        "columns.emptyHint": "确认这个账号关注过专栏，或在上面粘贴一个专栏链接收藏到本机。",
+        "columns.untitled": "未命名专栏",
+        "columns.countUnknown": "篇数未知",
+        "columns.savedTag": "本机收藏",
+        "columns.removeSaved": "移除收藏",
+        "columns.pickAll": "全选本专栏",
+        "columns.pickNone": "清空本专栏",
+        "columns.selectedDetailed": "已选 {c} 个专栏 · 共 {n} 篇",
+        "columns.invalid": "无法识别这个专栏链接或 id。",
+        "columns.invalidFix": "请粘贴形如 https://zhuanlan.zhihu.com/c_123456 的专栏链接，或 c_123456 / 纯数字专栏 id。"
       }
     };
-
     let localeService = null;
     let boundTranslate = null;
 
@@ -1119,6 +1156,13 @@ window.__ModuleLoader__.load({
       const [userInput, setUserInput] = useState('');
       const [collections, setCollections] = useState([]);
       const [collectionsLoading, setCollectionsLoading] = useState(false);
+      const [columns, setColumns] = useState([]);
+      const [columnsLoading, setColumnsLoading] = useState(false);
+      const [columnsError, setColumnsError] = useState(null);
+      const [columnInput, setColumnInput] = useState('');
+      const [columnPicker, setColumnPicker] = useState({});
+      const [expandedColumns, setExpandedColumns] = useState({});
+      const [columnItems, setColumnItems] = useState({});
       const [picker, setPicker] = useState({});
       const [expanded, setExpanded] = useState({});
       const [itemsByCollection, setItemsByCollection] = useState({});
@@ -1185,8 +1229,11 @@ window.__ModuleLoader__.load({
         generationRef.current += 1;
         inflightRef.current = {};
         setPicker({});
+        setColumnPicker({});
         setExpanded({});
+        setExpandedColumns({});
         setItemsByCollection({});
+        setColumnItems({});
         setCitations({});
         setAskAnswer('');
         setAskMeta(null);
@@ -1248,8 +1295,11 @@ window.__ModuleLoader__.load({
         inflightRef.current = {};
         if (!keepSelection) {
           setPicker({});
+          setColumnPicker({});
           setExpanded({});
+          setExpandedColumns({});
           setItemsByCollection({});
+          setColumnItems({});
           setCitations({});
           setAskAnswer('');
           setAskMeta(null);
@@ -1271,6 +1321,8 @@ window.__ModuleLoader__.load({
             });
             setExpanded({});
             setItemsByCollection({});
+            setExpandedColumns({});
+            setColumnItems({});
             generationRef.current += 1;
             inflightRef.current = {};
           }
@@ -1297,14 +1349,113 @@ window.__ModuleLoader__.load({
           } else {
             setCollections([]);
             setPicker({});
+            setColumnPicker({});
             setExpanded({});
             setItemsByCollection({});
+            setExpandedColumns({});
+            setColumnItems({});
             generationRef.current += 1;
             inflightRef.current = {};
           }
           setError(uiError);
         } finally {
           if (mounted.current) setCollectionsLoading(false);
+        }
+      }, []);
+
+      const loadColumnItemsPage = useCallback(async (columnId, offset, token, append) => {
+        const generation = generationRef.current;
+        const inflightKey = `col|${token || ''}|${generation}|${columnId}:${offset}`;
+        if (inflightRef.current[inflightKey]) return;
+        const marker = {};
+        inflightRef.current[inflightKey] = marker;
+        setColumnItems((previous) => {
+          const current = previous[columnId] || { items: [], loaded: false, loadingOffset: null, error: null, errorOffset: null, hasMore: false, nextOffset: null };
+          return { ...previous, [columnId]: { ...current, loadingOffset: offset, error: null, errorOffset: null } };
+        });
+        try {
+          const params = new URLSearchParams();
+          params.set('columnId', columnId);
+          if (token) params.set('token', token);
+          params.set('offset', String(offset));
+          params.set('limit', '20');
+          const data = await api(`column-items?${params.toString()}`);
+          if (!mounted.current || generation !== generationRef.current) return;
+          const rows = Array.isArray(data.items) ? data.items : [];
+          setColumnItems((previous) => {
+            const current = previous[columnId] || { items: [], loaded: false, loadingOffset: null, error: null, errorOffset: null, hasMore: false, nextOffset: null };
+            const baseItems = append || offset > 0 ? current.items : [];
+            const seen = new Set(baseItems.map((row) => row.key));
+            const merged = baseItems.slice();
+            for (const row of rows) {
+              if (!row || !row.key || seen.has(row.key)) continue;
+              seen.add(row.key);
+              merged.push(row);
+            }
+            const paging = data.paging || {};
+            const hasMore = Boolean(paging.hasMore);
+            const nextOffset = paging.nextOffset !== undefined && paging.nextOffset !== null ? paging.nextOffset : hasMore ? offset + rows.length : null;
+            return {
+              ...previous,
+              [columnId]: { ...current, items: merged, loaded: true, loadingOffset: null, error: null, errorOffset: null, hasMore, nextOffset },
+            };
+          });
+        } catch (cause) {
+          if (!mounted.current || generation !== generationRef.current) return;
+          const uiError = toUiError(cause);
+          setColumnItems((previous) => {
+            const current = previous[columnId] || { items: [], loaded: false, loadingOffset: null, error: null, errorOffset: null, hasMore: false, nextOffset: null };
+            return { ...previous, [columnId]: { ...current, loadingOffset: null, error: uiError, errorOffset: offset, loaded: current.loaded } };
+          });
+        } finally {
+          if (inflightRef.current[inflightKey] === marker) delete inflightRef.current[inflightKey];
+        }
+      }, []);
+
+      const loadColumns = useCallback(async (token, keepSelection, refresh) => {
+        setColumnsLoading(true);
+        setColumnsError(null);
+        if (!keepSelection) {
+          setColumnPicker({});
+          setExpandedColumns({});
+          setColumnItems({});
+        } else {
+          setExpandedColumns({});
+          setColumnItems({});
+        }
+        try {
+          const params = new URLSearchParams();
+          if (token) params.set('token', token);
+          if (refresh) params.set('refresh', '1');
+          const suffix = params.toString() ? `columns?${params.toString()}` : 'columns';
+          const data = await api(suffix);
+          if (!mounted.current) return;
+          const list = Array.isArray(data.columns) ? data.columns : [];
+          setColumns(list);
+          if (keepSelection) {
+            setColumnPicker((previous) => {
+              const next = {};
+              for (const row of list) {
+                const picked = previous[row.id];
+                if (picked && picked.whole) next[row.id] = { whole: true };
+              }
+              return next;
+            });
+            setExpandedColumns({});
+            setColumnItems({});
+          }
+        } catch (cause) {
+          if (!mounted.current) return;
+          const uiError = toUiError(cause);
+          setColumnsError(uiError);
+          if (!keepSelection) {
+            setColumns([]);
+            setColumnPicker({});
+            setExpandedColumns({});
+            setColumnItems({});
+          }
+        } finally {
+          if (mounted.current) setColumnsLoading(false);
         }
       }, []);
 
@@ -1319,6 +1470,7 @@ window.__ModuleLoader__.load({
             setTier(canonicalTier(data && data.prefs ? data.prefs.tier : 'normal'));
             if (data && data.connected) {
               await loadCollections('', false);
+              await loadColumns('', false);
             }
           } catch (cause) {
             if (!cancelled && mounted.current) setError(toUiError(cause));
@@ -1347,7 +1499,7 @@ window.__ModuleLoader__.load({
           cancelled = true;
           mounted.current = false;
         };
-      }, [loadReports, loadCollections]);
+      }, [loadReports, loadCollections, loadColumns]);
 
       useEffect(() => {
         if (!localeService || typeof localeService.subscribe !== 'function') return undefined;
@@ -1396,7 +1548,10 @@ window.__ModuleLoader__.load({
             if (next) setLogin(next);
             if (next && next.status === 'success') {
               const nextStatus = await refreshStatus();
-              if (mounted.current && nextStatus && nextStatus.connected) await loadCollections('', false);
+              if (mounted.current && nextStatus && nextStatus.connected) {
+                await loadCollections('', false);
+                await loadColumns('', false);
+              }
             } else if (next && (next.status === 'error' || next.status === 'timeout')) {
               if (mounted.current) {
                 setError(new UiError(next.error || next.message || t('conn.loginError'), t('conn.fallbackHint')));
@@ -1412,7 +1567,7 @@ window.__ModuleLoader__.load({
           alive = false;
           clearInterval(timer);
         };
-      }, [login && login.status, refreshStatus, loadCollections]);
+      }, [login && login.status, refreshStatus, loadCollections, loadColumns]);
 
       const submitCookie = () =>
         guard('connect', async () => {
@@ -1423,14 +1578,20 @@ window.__ModuleLoader__.load({
           setCookieInput('');
           setOtherOpen(false);
           const next = await refreshStatus();
-          if (next && next.connected) await loadCollections('', false);
+          if (next && next.connected) {
+            await loadCollections('', false);
+            await loadColumns('', false);
+          }
         });
 
       const importFromBrowser = () =>
         guard('browser', async () => {
           await api('connect/browser', { method: 'POST' });
           const next = await refreshStatus();
-          if (next && next.connected) await loadCollections('', false);
+          if (next && next.connected) {
+            await loadCollections('', false);
+            await loadColumns('', false);
+          }
         });
 
       const startLogin = () =>
@@ -1453,6 +1614,9 @@ window.__ModuleLoader__.load({
           if (!mounted.current) return;
           setStatus((previous) => ({ ...(previous || {}), connected: false, user: null, profile: null, cookieSet: false }));
           setCollections([]);
+          setColumns([]);
+          setColumnsError(null);
+          setColumnInput('');
           resetSelection();
           setTarget(null);
           setMarkdown('');
@@ -1473,6 +1637,7 @@ window.__ModuleLoader__.load({
           setTarget(user);
           setUserInput('');
           await loadCollections(user.token, false);
+          await loadColumns(user.token, false);
           void api('prefs', { method: 'POST', body: { lastUser: user.token } }).catch(() => {});
         });
 
@@ -1480,7 +1645,10 @@ window.__ModuleLoader__.load({
         resetSelection();
         setTarget(null);
         setUserInput('');
-        if (status && status.connected) void loadCollections('', false);
+        if (status && status.connected) {
+          void loadCollections('', false);
+          void loadColumns('', false);
+        }
       };
 
       const changeTier = (next) => {
@@ -1661,6 +1829,127 @@ window.__ModuleLoader__.load({
         void loadItemsPage(id, offset, target ? target.token : '', offset > 0 || entry.loaded);
       };
 
+      const toggleColumnPick = (id) => {
+        setColumnPicker((previous) => {
+          const current = previous[id];
+          if (!current) return { ...previous, [id]: { whole: true } };
+          if (current.whole) {
+            const next = { ...previous };
+            delete next[id];
+            return next;
+          }
+          return { ...previous, [id]: { whole: true } };
+        });
+      };
+
+      const selectWholeColumn = (id) => {
+        setColumnPicker((previous) => ({ ...previous, [id]: { whole: true } }));
+      };
+
+      const clearColumnPick = (id) => {
+        setColumnPicker((previous) => {
+          if (!(id in previous)) return previous;
+          const next = { ...previous };
+          delete next[id];
+          return next;
+        });
+      };
+
+      const toggleColumnItemPick = (id, key) => {
+        setColumnPicker((previous) => {
+          const current = previous[id];
+          if (current && current.whole) return previous;
+          const keys = current && Array.isArray(current.itemKeys) ? current.itemKeys.slice() : [];
+          const at = keys.indexOf(key);
+          if (at >= 0) keys.splice(at, 1);
+          else keys.push(key);
+          const next = { ...previous };
+          if (keys.length) next[id] = { itemKeys: keys };
+          else delete next[id];
+          return next;
+        });
+      };
+
+      const selectAllColumns = () => {
+        setColumnPicker((previous) => {
+          const next = { ...previous };
+          for (const row of columns) {
+            if (!row.saved || numberOf(row.itemCount) > 0 || row.itemCount === undefined) next[row.id] = { whole: true };
+          }
+          return next;
+        });
+      };
+
+      const clearAllColumns = () => setColumnPicker({});
+
+      const toggleColumnExpand = (id) => {
+        const willOpen = !expandedColumns[id];
+        setExpandedColumns((previous) => ({ ...previous, [id]: willOpen }));
+        if (!willOpen) return;
+        const entry = columnItems[id];
+        if (!entry) {
+          void loadColumnItemsPage(id, 0, target ? target.token : '', false);
+        } else if (entry.loadingOffset === null && !entry.loaded) {
+          void loadColumnItemsPage(id, entry.errorOffset !== null && entry.errorOffset !== undefined ? entry.errorOffset : 0, target ? target.token : '', false);
+        }
+      };
+
+      const loadMoreColumnItems = (id) => {
+        const entry = columnItems[id];
+        if (!entry || entry.loadingOffset !== null) return;
+        if (entry.nextOffset === null || entry.nextOffset === undefined) return;
+        void loadColumnItemsPage(id, entry.nextOffset, target ? target.token : '', true);
+      };
+
+      const retryColumnItems = (id) => {
+        const entry = columnItems[id];
+        if (!entry || entry.loadingOffset !== null) return;
+        const offset = entry.errorOffset !== null && entry.errorOffset !== undefined ? entry.errorOffset : 0;
+        void loadColumnItemsPage(id, offset, target ? target.token : '', offset > 0 || entry.loaded);
+      };
+
+      const columnInputId = (raw) => {
+        const text = String(raw || '').trim();
+        if (!text) return '';
+        const match =
+          text.match(/(?:^|\/)(c_[A-Za-z0-9_-]+)/) ||
+          text.match(/zhuanlan\.zhihu\.com\/(?:column\/)?([A-Za-z0-9_-]+)/i) ||
+          text.match(/\/column\/([A-Za-z0-9_-]+)/i);
+        if (match && match[1]) return match[1];
+        if (/^[A-Za-z0-9_-]{3,64}$/.test(text)) return text;
+        return '';
+      };
+
+      const addColumn = () =>
+        guard('columnAdd', async () => {
+          const id = columnInputId(columnInput);
+          if (!id) throw new UiError(t('columns.invalid'), t('columns.invalidFix'));
+          const prefsData = await api('prefs');
+          const saved = Array.isArray(prefsData.savedColumns) ? prefsData.savedColumns.slice() : [];
+          const kept = saved.filter((entry) => {
+            const parsed = typeof entry === 'string' ? columnInputId(entry) : entry && typeof entry === 'object' ? columnInputId(entry.url || entry.id) : '';
+            return parsed !== id;
+          });
+          kept.push({ id, url: String(columnInput || '').trim() });
+          await api('prefs', { method: 'POST', body: { savedColumns: kept } });
+          if (!mounted.current) return;
+          setColumnInput('');
+          await loadColumns(target ? target.token : '', true, true);
+        });
+
+      const removeSavedColumn = (id) =>
+        guard('columnRemove', async () => {
+          const prefsData = await api('prefs');
+          const saved = Array.isArray(prefsData.savedColumns) ? prefsData.savedColumns.slice() : [];
+          const kept = saved.filter((entry) => {
+            const parsed = typeof entry === 'string' ? columnInputId(entry) : entry && typeof entry === 'object' ? columnInputId(entry.url || entry.id) : '';
+            return parsed !== id;
+          });
+          await api('prefs', { method: 'POST', body: { savedColumns: kept } });
+          if (!mounted.current) return;
+          await loadColumns(target ? target.token : '', true, true);
+        });
+
       const generate = useCallback(
         (request) =>
           guard('report', async () => {
@@ -1673,7 +1962,14 @@ window.__ModuleLoader__.load({
                 if (picked.whole) list.push({ id: row.id, mode: 'whole' });
                 else if (Array.isArray(picked.itemKeys) && picked.itemKeys.length) list.push({ id: row.id, mode: 'items', itemKeys: picked.itemKeys.slice() });
               }
-              source = { tier, collections: list, userToken: target ? target.token : undefined };
+              const listColumns = [];
+              for (const row of columns) {
+                const picked = columnPicker[row.id];
+                if (!picked) continue;
+                if (picked.whole) listColumns.push({ id: row.id, mode: 'whole' });
+                else if (Array.isArray(picked.itemKeys) && picked.itemKeys.length) listColumns.push({ id: row.id, mode: 'items', itemKeys: picked.itemKeys.slice() });
+              }
+              source = { tier, collections: list, columns: listColumns, userToken: target ? target.token : undefined };
             }
             const collectionsPayload = Array.isArray(source.collections)
               ? source.collections
@@ -1684,8 +1980,18 @@ window.__ModuleLoader__.load({
                       : { id: String(item.id), mode: 'whole' },
                   )
               : [];
-            if (!collectionsPayload.length) throw new UiError(t('err.noCollections'), t('err.noCollectionsFix'));
+            const columnsPayload = Array.isArray(source.columns)
+              ? source.columns
+                  .filter((item) => item && item.id)
+                  .map((item) =>
+                    item.mode === 'items'
+                      ? { id: String(item.id), mode: 'items', itemKeys: Array.isArray(item.itemKeys) ? item.itemKeys.map(String) : [] }
+                      : { id: String(item.id), mode: 'whole' },
+                  )
+              : [];
+            if (!collectionsPayload.length && !columnsPayload.length) throw new UiError(t('err.noCollections'), t('err.noCollectionsFix'));
             const payload = { tier: canonicalTier(source.tier || tier), collections: collectionsPayload };
+            if (columnsPayload.length) payload.columns = columnsPayload;
             if (source.userToken) payload.userToken = source.userToken;
             setMarkdown('');
             setReportMeta(null);
@@ -1697,7 +2003,7 @@ window.__ModuleLoader__.load({
             if (!mounted.current) return;
             setJob({ id: data.jobId, status: 'running', phase: 'queued', done: 0, total: 0, message: t('progress.queued') });
           }),
-        [guard, tier, picker, collections, target],
+        [guard, tier, picker, collections, columnPicker, columns, target],
       );
 
       const cancelJob = () =>
@@ -1808,11 +2114,22 @@ window.__ModuleLoader__.load({
         const picked = picker[row.id];
         return Boolean(picked) && (Boolean(picked.whole) || (Array.isArray(picked.itemKeys) && picked.itemKeys.length > 0));
       });
-      const selectedArticleCount = selectedCollections.reduce((sum, row) => {
+      const selectedColumns = columns.filter((row) => {
+        const picked = columnPicker[row.id];
+        return Boolean(picked) && (Boolean(picked.whole) || (Array.isArray(picked.itemKeys) && picked.itemKeys.length > 0));
+      });
+      const selectedCollectionArticleCount = selectedCollections.reduce((sum, row) => {
         const picked = picker[row.id];
         if (picked.whole) return sum + numberOf(row.itemCount);
         return sum + (Array.isArray(picked.itemKeys) ? picked.itemKeys.length : 0);
       }, 0);
+      const selectedColumnArticleCount = selectedColumns.reduce((sum, row) => {
+        const picked = columnPicker[row.id];
+        if (picked.whole) return sum + numberOf(row.itemCount);
+        return sum + (Array.isArray(picked.itemKeys) ? picked.itemKeys.length : 0);
+      }, 0);
+      const selectedArticleCount = selectedCollectionArticleCount + selectedColumnArticleCount;
+      const selectedSourceCount = selectedCollections.length + selectedColumns.length;
       const overCap = cap > 0 && selectedArticleCount > cap;
       const running = Boolean(job && job.status === 'running');
       const jobVisible = Boolean(job) && (job.status === 'running' || job.status === 'error' || job.status === 'cancelled');
@@ -2283,10 +2600,264 @@ window.__ModuleLoader__.load({
             h(
               'div',
               { className: 'dshzd-meta-row', role: 'status', 'aria-live': 'polite' },
-              h('span', null, t('collections.selectedDetailed', { c: selectedCollections.length, n: selectedArticleCount })),
+              h('span', null, t('collections.selectedDetailed', { c: selectedCollections.length, n: selectedCollectionArticleCount })),
               cap ? h('span', null, t('collections.capHint', { n: cap })) : null,
             ),
             overCap ? h('div', { className: 'dshzd-warn', role: 'status', 'aria-live': 'polite' }, t('collections.overCap', { n: selectedArticleCount, tier: currentTier.label, cap })) : null,
+          )
+        : null;
+
+      const columnPickMode = (id) => {
+        const picked = columnPicker[id];
+        if (!picked) return 'none';
+        if (picked.whole) return 'whole';
+        return Array.isArray(picked.itemKeys) && picked.itemKeys.length ? 'items' : 'none';
+      };
+
+      const renderColumnItemsPanel = (row, mode, pickedKeys) => {
+        const entry = columnItems[row.id];
+        const items = entry && Array.isArray(entry.items) ? entry.items : [];
+        const error = entry ? entry.error : null;
+        const loaded = Boolean(entry && entry.loaded);
+        const loading = !entry || (entry.loadingOffset !== null && items.length === 0 && !error);
+        const children = [];
+        children.push(
+          h(
+            'div',
+            { key: 'actions', className: 'dshzd-row' },
+            mode === 'whole' ? h('span', { className: 'dshzd-hint' }, t('collections.wholeItemsHint')) : null,
+            h(
+              'button',
+              { type: 'button', className: 'dshzd-btn ghost', disabled: mode === 'whole', onClick: () => selectWholeColumn(row.id) },
+              t('columns.pickAll'),
+            ),
+            h('button', { type: 'button', className: 'dshzd-btn ghost', disabled: mode === 'none', onClick: () => clearColumnPick(row.id) }, t('columns.pickNone')),
+          ),
+        );
+        if (loading) {
+          children.push(
+            h('div', { key: 'loading', className: 'dshzd-empty dshzd-item-loading' }, h('span', { className: 'dshzd-spinner' }), h('span', null, t('collections.itemsLoading'))),
+          );
+        } else if (error && !loaded) {
+          children.push(
+            h(
+              'div',
+              { key: 'error', className: 'dshzd-items-error-wrap' },
+              h(
+                'div',
+                { className: 'dshzd-err dshzd-items-error', role: 'alert' },
+                h('div', { className: 'dshzd-err-msg' }, t('collections.itemsErrorLine', { msg: t('collections.itemsError'), detail: error.message })),
+                error.fix ? h('div', { className: 'dshzd-err-fix' }, error.fix) : null,
+                h('div', { className: 'dshzd-err-actions' }, h('button', { type: 'button', className: 'dshzd-btn', onClick: () => retryColumnItems(row.id) }, t('collections.itemsRetry'))),
+              ),
+            ),
+          );
+        } else if (loaded && items.length === 0 && !error) {
+          children.push(
+            h('div', { key: 'empty', className: 'dshzd-empty' }, t('collections.itemsEmpty'), h('div', { className: 'dshzd-hint' }, t('columns.emptyHint'))),
+          );
+        }
+        if (items.length > 0) {
+          children.push(
+            h(
+              'div',
+              { key: 'entries', className: 'dshzd-entries' },
+              items.map((item) => {
+                const readable = item.readable !== false;
+                const disabled = mode === 'whole' || !readable;
+                const checked = mode === 'whole' || (mode === 'items' && pickedKeys.includes(item.key));
+                const reason =
+                  item.unreadableReason === 'UNSUPPORTED_KIND'
+                    ? 'collections.unreadableKind'
+                    : item.unreadableReason === 'NO_CONTENT'
+                      ? 'collections.unreadableNone'
+                      : item.unreadableReason === 'TOO_SHORT'
+                        ? 'collections.unreadableShort'
+                        : null;
+                const cited = Boolean(citations[item.key]);
+                return h(
+                  'div',
+                  { key: item.key, className: `dshzd-item dshzd-entry ${disabled ? 'disabled' : ''}` },
+                  h(
+                    'label',
+                    { style: { display: 'flex', alignItems: 'flex-start', gap: 8, flex: '1 1 auto', minWidth: 0, cursor: disabled ? 'default' : 'pointer' } },
+                    h('input', {
+                      type: 'checkbox',
+                      checked,
+                      disabled,
+                      onChange: () => {
+                        if (!disabled) toggleColumnItemPick(row.id, item.key);
+                      },
+                    }),
+                    h(
+                      'div',
+                      { className: 'dshzd-item-main' },
+                      h('div', { className: 'dshzd-item-title', title: item.title || '' }, item.title || item.key),
+                      h('div', { className: 'dshzd-excerpt' }, item.excerpt || t('item.excerptPlaceholder')),
+                      h(
+                        'div',
+                        { className: 'dshzd-item-meta' },
+                        `${t(`item.kind.${item.kind}`)} · ${item.author || t('user.unknown')} · ${t('item.upvotes', { n: numberOf(item.voteup) })}`,
+                      ),
+                      readable || !reason ? null : h('div', { className: 'dshzd-unreadable' }, t(reason)),
+                    ),
+                  ),
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      className: `dshzd-btn ghost dshzd-cite-btn ${cited ? 'active' : ''}`,
+                      disabled: !readable,
+                      title: t('cite.add'),
+                      'aria-pressed': cited,
+                      onClick: (event) => {
+                        if (event && event.stopPropagation) event.stopPropagation();
+                        toggleCitation(item);
+                      },
+                    },
+                    cited ? t('cite.added') : t('cite.add'),
+                  ),
+                );
+              }),
+            ),
+          );
+        }
+        if (error && loaded) {
+          children.push(h('div', { key: 'error-more', className: 'dshzd-items-error-wrap' }, h('span', { className: 'dshzd-hint' }, t('collections.itemsErrorLine', { msg: t('collections.itemsError'), detail: error.message }))));
+        }
+        if (loaded && !error && entry.hasMore) {
+          const loadingMore = entry.loadingOffset !== null;
+          children.push(
+            h(
+              'button',
+              { key: 'more', type: 'button', className: 'dshzd-btn ghost', disabled: loadingMore, onClick: () => loadMoreColumnItems(row.id) },
+              loadingMore ? t('collections.loadingMore') : t('collections.loadMore', { n: items.length }),
+            ),
+          );
+        }
+        return h('div', { id: `dshzd-col-items-${row.id}`, className: 'dshzd-items-panel' }, children);
+      };
+
+      const columnsSection = connected
+        ? h(
+            Section,
+            {
+              title: t('columns.title'),
+              hint: t('columns.hint'),
+              actions: [
+                h(
+                  'button',
+                  { key: 'refresh', type: 'button', className: 'dshzd-btn ghost', disabled: columnsLoading || Boolean(busy), onClick: () => void loadColumns(target ? target.token : '', true, true) },
+                  columnsLoading ? t('collections.refreshing') : t('collections.refresh'),
+                ),
+                h('button', { key: 'all', type: 'button', className: 'dshzd-btn ghost', disabled: !columns.length, onClick: selectAllColumns }, t('collections.selectAll')),
+                h('button', { key: 'clear', type: 'button', className: 'dshzd-btn ghost', disabled: Object.keys(columnPicker).length === 0, onClick: clearAllColumns }, t('collections.clear')),
+              ],
+            },
+            isSelf
+              ? h(
+                  'div',
+                  { className: 'dshzd-row' },
+                  h('input', {
+                    className: 'dshzd-input',
+                    style: { flex: '1 1 220px', width: 'auto' },
+                    placeholder: t('columns.addPlaceholder'),
+                    value: columnInput,
+                    onChange: (event) => setColumnInput(event.target.value),
+                    onKeyDown: (event) => {
+                      if (event.key === 'Enter' && !busy) void addColumn();
+                    },
+                    spellCheck: false,
+                  }),
+                  h('button', { type: 'button', className: 'dshzd-btn', disabled: Boolean(busy) || !columnInput.trim(), onClick: () => void addColumn() }, busy === 'columnAdd' ? t('columns.adding') : t('columns.add')),
+                )
+              : null,
+            isSelf ? h('div', { className: 'dshzd-hint' }, t('columns.addHint')) : null,
+            columnsError
+              ? h(
+                  'div',
+                  { className: 'dshzd-err dshzd-items-error', role: 'alert' },
+                  h('div', { className: 'dshzd-err-msg' }, columnsError.message),
+                  columnsError.fix ? h('div', { className: 'dshzd-err-fix' }, columnsError.fix) : null,
+                )
+              : null,
+            columnsLoading
+              ? h('div', { className: 'dshzd-empty' }, t('columns.loading'))
+              : columns.length
+                ? h(
+                    'div',
+                    { className: 'dshzd-list dshzd-collections' },
+                    columns.map((row) => {
+                      const mode = columnPickMode(row.id);
+                      const pickedKeys = mode === 'items' ? columnPicker[row.id].itemKeys : [];
+                      const isOpen = Boolean(expandedColumns[row.id]);
+                      return h(
+                        'div',
+                        { key: row.id, className: 'dshzd-collection' },
+                        h(
+                          'div',
+                          { className: 'dshzd-item dshzd-collection-head' },
+                          h('input', {
+                            type: 'checkbox',
+                            checked: mode === 'whole',
+                            'aria-checked': mode === 'items' ? 'mixed' : mode === 'whole' ? 'true' : 'false',
+                            'aria-label': row.title || t('columns.untitled'),
+                            ref: (node) => {
+                              if (node) node.indeterminate = mode === 'items';
+                            },
+                            onChange: () => toggleColumnPick(row.id),
+                          }),
+                          h(
+                            'button',
+                            {
+                              type: 'button',
+                              className: 'dshzd-expand',
+                              'aria-expanded': isOpen,
+                              'aria-controls': `dshzd-col-items-${row.id}`,
+                              onClick: () => toggleColumnExpand(row.id),
+                            },
+                            `${isOpen ? '▾' : '▸'} ${t(isOpen ? 'collections.collapse' : 'collections.expand')}`,
+                          ),
+                          h(
+                            'div',
+                            { className: 'dshzd-item-main' },
+                            h('div', { className: 'dshzd-item-title', title: row.title || '' }, row.title || t('columns.untitled')),
+                            h(
+                              'div',
+                              { className: 'dshzd-item-meta' },
+                              `${row.itemCount !== undefined ? `${numberOf(row.itemCount)} ${t('collections.items')}` : t('columns.countUnknown')}`,
+                              row.author ? ` · ${row.author}` : '',
+                              row.saved ? ` · ${t('columns.savedTag')}` : '',
+                            ),
+                          ),
+                          mode === 'whole'
+                            ? h('span', { className: 'dshzd-tag whole' }, t('collections.wholeTag'))
+                            : mode === 'items'
+                              ? h('span', { className: 'dshzd-tag' }, t('collections.partialTag', { n: pickedKeys.length }))
+                              : null,
+                          row.saved
+                            ? h(
+                                'button',
+                                {
+                                  type: 'button',
+                                  className: 'dshzd-btn ghost',
+                                  disabled: Boolean(busy),
+                                  onClick: () => void removeSavedColumn(row.id),
+                                },
+                                busy === 'columnRemove' ? t('report.deleting') : t('columns.removeSaved'),
+                              )
+                            : null,
+                        ),
+                        isOpen ? renderColumnItemsPanel(row, mode, pickedKeys) : null,
+                      );
+                    }),
+                  )
+                : h('div', { className: 'dshzd-empty' }, t('columns.empty'), h('div', { className: 'dshzd-hint' }, t('columns.emptyHint'))),
+            h(
+              'div',
+              { className: 'dshzd-meta-row', role: 'status', 'aria-live': 'polite' },
+              h('span', null, t('columns.selectedDetailed', { c: selectedColumns.length, n: selectedColumnArticleCount })),
+            ),
           )
         : null;
 
@@ -2500,7 +3071,7 @@ window.__ModuleLoader__.load({
                   { type: 'button', className: 'dshzd-btn primary', disabled: Boolean(busy) || running || !selectedArticleCount || !connected, onClick: () => void generate(null) },
                   busy === 'report' ? t('tier.generating') : t('tier.generate', { label: currentTier.label }),
                 ),
-                h('span', { className: 'dshzd-hint' }, selectedCollections.length ? t('collections.selectedDetailed', { c: selectedCollections.length, n: selectedArticleCount }) : t('err.noCollections')),
+                h('span', { className: 'dshzd-hint' }, selectedSourceCount ? t('sources.selectedDetailed', { c: selectedSourceCount, n: selectedArticleCount }) : t('err.noCollections')),
               ),
             )
           : null;
@@ -2659,6 +3230,7 @@ window.__ModuleLoader__.load({
         connectionSection,
         userSection,
         collectionsSection,
+        columnsSection,
         citeSection,
         tierSection,
         progressSection,

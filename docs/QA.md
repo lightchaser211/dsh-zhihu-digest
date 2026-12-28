@@ -5,8 +5,8 @@
 
 验收环境：
 
-- DSH `0.3.0-rc.1`（Desktop，Windows），插件以 `link:` 方式接入 profile `desktop`
-- 插件版本 `2.2.0`（v2.0/v2.1 验收记录保留为历史基线，v2.2 变更见第 7 节）
+- DSH `0.4.0-rc.1`（Desktop，Windows；`engines.dsh: ^0.4.0-rc.1`），插件以 `link:` 方式接入 profile `desktop`
+- 插件版本 `2.6.0`（v2.0–v2.5 验收记录保留为历史基线，v2.6 变更见第 11 节）
 - 运行时为 DSH 自己的 Web GUI（本地端口，随进程分配）
 - Node `24.22.3`（DSH 自带的运行时 node，路径随安装位置不同）
 - 本机浏览器：Edge `159.0.4402.55`（v2.1 一键登录实测环境）
@@ -185,3 +185,28 @@ zhihu_digest { action: "report", demo: true, tier: "brief" }
 | 宿主侧冒烟 | `node scripts/smoke.mjs` | 105/105 passed（含 v2.5 冻结常量、关键词初筛不调模型、问答/报告拦截、立场 violation/uncertain/非 JSON fail-closed、提示词前置） |
 | 前端冒烟 | `node scripts/client-smoke.mjs` | 103/103 passed |
 | 真机验证 | 重载插件后 live 调用 `zhihu_digest action=ask` | 危险问题被关键词初筛直接拦截，返回「内容合规审核未通过，已终止分析与生成：命中禁止类别：涉恐、涉诈骗」，未调用模型；合规 demo 提问（mode=verify）审核通过并返回两轮核验回答 |
+
+## 11. v2.6 更新记录（2026-12-28）
+
+发布清单见 `docs/RELEASE-2.6.md`。本次新增「读取关注的专栏」及相关选择、报告和引用问答能力：
+
+- 面板：新增「选择专栏（关注 / 收藏）」区域：本人的关注专栏（20 条一页懒加载，最多 200 个）与本机收藏的专栏链接（`prefs.json` 的 `savedColumns`，按链接/`c_xxx`/纯数字 id 保存，标注「本机收藏」，可移除）；专栏可整列勾选或展开按 20 条一页逐篇勾选、全选本专栏/清空/加载更多；与收藏夹混选，展开条目同样可「引用」加入引用问答。切换用户清空逐篇/专栏选择，刷新保留仍存在的整夹/整列并清空逐篇选择；专栏列表缓存 5 分钟，「刷新」绕过。
+- 服务/数据层：`lib/zhihu.js` 新增关注专栏、专栏条目、他人公开专栏读取与 `mapColumn`、`parseColumnInput`；`lib/service.js` 新增 `listColumns`（本人含本机收藏链接；他人只读公开关注专栏）、专栏条目分页与报告选择解析（`columns`，兼容 `columnIds`/`columnId`）。
+- 路由与工具：`GET /columns`、`GET /column-items`（`/api/dsh-zhihu-digest/` 前缀）；`POST /report` 接受 `columns`；`zhihu_digest` 新增 `columns`、`column_items`（共 22 个动作），`report` 支持 `columns`。
+- 修复：专栏条目接口 `data` 行直接是内容对象（不是 `row.content`）导致解析为空的问题；纯数字专栏 id 与 `/column/<id>` 链接的解析/URL 规范化；专栏面板被截断/缺失的 locale 文案（zh/en 展平各 288 键一致：ui 各 285 + meta 各 3）。
+- 兼容性：`package.json` 与 `dist-github/package.json` 的 `engines.dsh` 升至 `^0.4.0-rc.1`（DSH `0.4.0-rc.1`），版本号 2.6.0。
+- 文档与发布：更新 README（根/英文/中文）、CHANGELOG、SECURITY、DETAIL、V2-CONTRACT、PUBLISH-TO-MARKET；新增 `docs/RELEASE-2.6.md`，并纳入 `scripts/sync-release.mjs` 与 `scripts/check-release.mjs` 文件清单。
+
+| 检查项 | 命令 | 结果 |
+|---|---|---|
+| 宿主侧冒烟 | `node scripts/smoke.mjs` | 109/109 passed（含 `columns`、`column_items` 动作与 `report` 的 `columns` 选择） |
+| 前端冒烟 | `node scripts/client-smoke.mjs` | 103/103 passed（含专栏面板文案与选择逻辑） |
+| 语法检查 | `node --check`（index / client / lib 各文件 / scripts） | 全通过 |
+| 三处 i18n | 统计 `locale` 键数 | zh/en 展平各 288 键（ui 285 + meta 3），键集合一致 |
+| 发布包校验 | 在 `dist-github` 执行 `node scripts/check-release.mjs .` | 通过：`scanned 52 files`、`version 2.6.0`、`locale 288 keys`、`screenshots 2 images`、`✓ release package looks good`（退出码 0） |
+| 真机验证（DSH 0.4.0-rc.1） | `plugin_manager` 移除并重新安装本地 bundle 后，调用 `zhihu_digest` | 插件 2.6.0 成功加载，工具出现在运行态；`status` 返回已连接账号；`columns` 返回 4 个关注专栏；`column_items` 返回专栏条目（`c_1877792272659144704` 共 129 条、`c_44867584` 共 49 条）；面板显示「插件版本：2.6.0」与「先勾选至少一个收藏夹或专栏」 |
+
+已知残留（发布说明需披露）：
+
+1. 已在 DSH `0.4.0-rc.1` 真机验证插件加载、关注专栏列表与专栏条目读取；未重跑真实 LLM 的专栏报告/引用问答端到端（离线冒烟已覆盖 `report.columns` 与引用问答参数路径）。
+2. 知乎接口不提供「收藏的专栏」清单；本机收藏的专栏链接由面板输入框手动粘贴并保存在 `prefs.json`，不会自动从收藏文章元数据生成，也不会在知乎上关注/取关专栏。

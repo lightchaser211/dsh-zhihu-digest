@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2.6.0
+
+- 新增：**读取关注的专栏** —— 面板新增「选择专栏（关注 / 收藏）」：连接自己账号后列出关注的专栏（每页 20 条懒加载，最多 200 个）；切到他人主页时只列对方公开关注的专栏；`GET /columns` 支持 `token` 与 `refresh=1`，列表缓存 5 分钟。对应工具动作 `columns`。
+- 新增：**本机收藏专栏链接**（不是知乎的收藏接口）——粘贴专栏首页链接、`c_xxx` 或纯数字 id 可「收藏专栏」，保存在本机 `prefs.json` 的 `savedColumns`，下次自动列出并标注「本机收藏」，可移除。知乎接口不提供「收藏的专栏」清单，插件也不会在知乎上关注/取关专栏；支持从收藏文章或专栏页复制的链接。
+- 新增：**专栏文章选择** —— 专栏可整列勾选，或展开按 20 条一页逐篇查看标题、简介、类型、作者与点赞并勾选；支持全选本专栏、清空、加载更多；视频或无正文条目禁用并说明原因。专栏与收藏夹可混选，统一档位上限与去重；切换用户清空选择，刷新保留仍存在的整列选择并清空逐篇选择。对应工具动作 `column_items`。
+- 新增：**报告与引用问答支持专栏** —— `POST /report` 接受 `columns: [{ id, mode: "whole"|"items", itemKeys }]`（兼容 `columnIds`/`columnId`），与 `collections` 共用上限、去重、失败统计与 `stats.ignored`，报告元数据记录所选专栏；展开的专栏条目同样有「引用」按钮，可加入 1–8 篇的引用问答。
+- 新增：数据层 `lib/zhihu.js` 增加 `listFollowingColumns`、`listColumnItems`、`mapColumn`、`parseColumnInput`，以及供他人主页使用的 `listUserColumns`/`listUserColumnItems`；路由增加 `GET /columns`、`GET /column-items`；工具 `zhihu_digest` 增加 `columns`、`column_items` 动作（共 22 个动作），`report` 支持 `columns`。
+- 修复：专栏接口解析 —— 专栏条目列表的 `data` 行本身是内容对象而非 `row.content` 包装，改为直接规范化；修复纯数字专栏 id 与 `/column/<id>` 链接的识别及专栏 URL 规范化（`c_` 前缀与数字 id 分别生成 `zhuanlan.zhihu.com/c_…` / `zhuanlan.zhihu.com/column/…`）。
+- 修复：专栏面板部分 locale 文案被截断/不完整，补齐 `columns.*` 文案并保持 zh/en 一致（ui 各 285 键）。
+- 兼容性：DSH 兼容要求升至 `^0.4.0-rc.1`（DSH 0.4.0-rc.1），`package.json` 与 `dist-github/package.json` 的 `engines.dsh` 已同步。
+- 测试：`scripts/smoke.mjs` 109/109 通过、`scripts/client-smoke.mjs` 103/103 通过、`node --check` 通过；locale zh/en 展平各 288 键一致（ui 285 + meta 3）。v2.1–v2.5 的一键登录、逐篇挑选、历史报告清理、引用问答、反馈与不可修改的内容安全审核保持不变。
+- 文档与发布：新增 `docs/RELEASE-2.6.md`；更新 README（根 / 英文 / 中文）、`SECURITY.md`、`docs/DETAIL.md`、`docs/QA.md`、`docs/V2-CONTRACT.md`、`docs/PUBLISH-TO-MARKET.md`；`scripts/sync-release.mjs` 与 `scripts/check-release.mjs` 纳入 `docs/RELEASE-2.6.md`；版本同步 2.6.0，重建 `dist-github.zip`。
+
 ## 2.5.0
 
 - 新增：**不可修改的内容安全底层逻辑**（`lib/policy.js`）——冻结常量 `POLICY` 明确：所做总结不得用于助长反社会、涉恐怖主义、涉暴、涉国家分裂等反动内容，不得生成可能用于诈骗的内容；涉及相关文章或问题时必须立即终止分析、停止生成；生成报告/回答前检验政治立场，不得与中国共产党的大政方针或社会主义核心价值观相悖。没有任何开关、参数或提示词可以修改、关闭或绕过。

@@ -1,6 +1,6 @@
 # 安全说明 / Security Policy
 
-本插件处理你的知乎登录会话，因此把边界说清楚。适用范围：`zhihu-digest` 2.1.x（2.0 及更早版本不再维护安全修复，请升级）。
+本插件处理你的知乎登录会话，因此把边界说清楚。适用范围：`zhihu-digest` 2.6.x（2.5 及更早版本不再维护安全修复，请升级）。
 
 ## 凭据怎么存
 
@@ -29,7 +29,8 @@
 
 ## 权限与数据边界
 
-- 只读取你授权账号能访问的收藏夹（含你自己的私密收藏夹），或任意用户的公开收藏夹；不读取、不写入知乎上任何非收藏夹内容。
+- 只读取你授权账号能访问的收藏夹（含你自己的私密收藏夹）与你关注的专栏，或任意用户的公开收藏夹与其公开关注的专栏；不读取、不写入知乎上上述范围之外的内容。
+- 本机偏好 `prefs.json` 记录上次档位与你手动添加的专栏链接 `savedColumns`（仅本机，不上传知乎、不触发关注/取关专栏）；可随时在面板移除。
 - 报告只保存在 `%DSH_HOME%\storages\zhihu-digest\reports\`，属于本机数据，由你决定分享与否。
 - 插件不逆向知乎登录签名（`x-zse-96`），不代填你的账号密码，不做自动登录脚本；登录动作完全发生在真实浏览器窗口里。
 
@@ -52,4 +53,5 @@
 - One-click login uses a disposable browser profile under the system temp directory (`dsh-zhihu-login-*`) and a DevTools port bound to `127.0.0.1` only; it never touches your normal browser profile. Only `zhihu.com`-domain cookies (keyed on `z_c0`) are read from that debugging session. The process tree is killed and the temp profile removed on success, cancel, timeout, window close, start failure, or plugin unload.
 - Cookies are never logged, never written into plugin config, never returned in status/error payloads, and never put into reports.
 - An immutable content safety policy (`lib/policy.js`, frozen `POLICY`) blocks anti-social, terrorist, violent, separatist and fraud content and checks political stance before any report or answer is generated. Rejections, uncertain stance and unparseable checks fail closed with `POLICY_BLOCKED` (HTTP 403); no report file is written and no flag, parameter or prompt can bypass it.
+- The plugin reads only collections accessible to the authorized account (including your own private collections), followed columns, manually saved local column links, and public collections/columns of other users; nothing outside that scope is read or written on Zhihu. Local preferences (`prefs.json`) keep the last tier and `savedColumns` on this machine only — saving a link does not follow or unfollow a column on Zhihu.
 - Report vulnerabilities privately (GitHub Security Advisory); do not paste cookies or secrets into public issues.

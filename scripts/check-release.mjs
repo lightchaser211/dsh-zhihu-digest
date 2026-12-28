@@ -33,6 +33,7 @@ const REQUIRED = [
   'docs/RELEASE-2.3.md',
   'docs/RELEASE-2.4.md',
   'docs/RELEASE-2.5.md',
+  'docs/RELEASE-2.6.md',
   'docs/PUBLISH-TO-MARKET.md',
   'SECURITY.md',
   'CONTRIBUTING.md',

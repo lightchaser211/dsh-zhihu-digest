@@ -31,12 +31,12 @@ GitHub 网页上传文件。
 ```powershell
 git init
 git add .
-git commit -m "release: v2.5.0"
+git commit -m "release: v2.6.0"
 git branch -M main
 git remote add origin https://github.com/lightchaser211/dsh-zhihu-digest.git
 git push -u origin main
-git tag -a v2.5.0 -m "v2.5.0"
-git push origin v2.5.0
+git tag -a v2.6.0 -m "v2.6.0"
+git push origin v2.6.0
 ```
 
 ## 2. 给仓库加 topic
@@ -64,7 +64,7 @@ npm publish
 
 注意：发布后 npm 有时会有几分钟到几小时的同步延迟；24 小时内发布的新版本
 可能不会被 `dsh plugin add` 默认解析到。立刻安装测试时请指定版本号：
-`dsh plugin add dsh-zhihu-digest@2.5.0`。
+`dsh plugin add dsh-zhihu-digest@2.6.0`。
 
 ## 5. 向 awesome-dsh-plugin 提交 PR
 
@@ -79,8 +79,8 @@ url: https://github.com/lightchaser211/dsh-zhihu-digest
 name: lightchaser211/dsh-zhihu-digest
 category: tools
 description:
-  en: Reads Zhihu collections of yourself or public users after login, lets you select specific articles or whole collections, and generates evidence-checked brief, normal or detailed reading reports with citation-based Q&A, report cleanup and built-in content-safety review.
-  zh: 连接知乎账号后读取自己或指定用户的公开收藏夹，勾选具体文章或整夹，生成精简、正常或详尽的阅读报告，支持引用文章问答、历史报告清理与内容安全审核。
+  en: Reads Zhihu collections and followed columns of yourself or public users after login, lets you select specific articles, whole collections or columns, and generates evidence-checked brief, normal or detailed reading reports with citation-based Q&A, report cleanup and built-in content-safety review.
+  zh: 连接知乎账号后读取自己或指定用户的公开收藏夹与关注专栏，勾选具体文章、整夹或专栏，生成精简、正常或详尽的阅读报告，支持引用文章问答、历史报告清理与内容安全审核。
 ```
 
 文件名必须是 `data/plugins/lightchaser211__dsh-zhihu-digest.yml`。
@@ -93,7 +93,7 @@ description:
 提交 PR 前后都可以用命令验证安装：
 
 ```powershell
-dsh plugin add dsh-zhihu-digest@2.5.0
+dsh plugin add dsh-zhihu-digest@2.6.0
 ```
 
 如果 npm 未发布，也可以直接从 GitHub 安装（视 DSH 版本支持情况）：

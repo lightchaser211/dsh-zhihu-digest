@@ -357,7 +357,8 @@ check(
   code.includes('const cap = currentTier.maxArticles || 0;') &&
     code.includes('const overCap = cap > 0 && selectedArticleCount > cap;') &&
     code.includes("t('collections.overCap', { n: selectedArticleCount, tier: currentTier.label, cap })") &&
-    code.includes("t('collections.selectedDetailed', { c: selectedCollections.length, n: selectedArticleCount })"),
+    code.includes("t('collections.selectedDetailed', { c: selectedCollections.length, n: selectedCollectionArticleCount })") &&
+    code.includes('const selectedSourceCount = selectedCollections.length + selectedColumns.length;'),
 );
 check(
   '切换用户清空已选与条目缓存',

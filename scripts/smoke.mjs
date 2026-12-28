@@ -382,6 +382,8 @@ const expectedActions = [
   'user',
   'collections',
   'items',
+  'columns',
+  'column_items',
   'report',
   'ask',
   'feedback',
@@ -394,8 +396,8 @@ const expectedActions = [
   'prefs',
 ];
 check(
-  '工具动作 20 个',
-  toolActions.length === 20 && expectedActions.every((name) => toolActions.includes(name)),
+  '工具动作 22 个',
+  toolActions.length === 22 && expectedActions.every((name) => toolActions.includes(name)),
   toolActions.join(','),
 );
 

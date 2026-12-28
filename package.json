@@ -1,6 +1,6 @@
 {
   "name": "dsh-zhihu-digest",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Zhihu collection digest for DeepSeek Harness: one-click login opens a real browser window (scan QR with the phone or use your password, no F12/DevTools); expand any collection to inspect each item's title and summary, tick specific articles or whole collections, and let your agent write a knowledge-map / viewpoint-spectrum / action-list reading report in brief, normal or detailed length; old reports can be deleted one by one or cleared from disk with storage usage shown; an immutable content safety policy screens every report and cited-article answer before generation.",
   "keywords": [
     "deepseek-harness",
@@ -50,7 +50,7 @@
     "assets"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.1",
+    "dsh": "^0.4.0-rc.1",
     "node": "^20.19.0 || >=22.12.0"
   },
   "icon": "./icon.svg",

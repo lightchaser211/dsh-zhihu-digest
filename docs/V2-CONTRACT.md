@@ -201,3 +201,15 @@ dist-github/
 - **错误面**：`POLICY_BLOCKED` 在所有入口统一为 HTTP 403；`lib/tool.js` 的 `failure()` 原样输出 `errorCode` 与处置建议；工具的 `report` 与 `ask` 同样可能返回该错误。
 - **不可绕过**：该规则在代码中为冻结常量，前置写入报告系统提示词与问答提示词；没有配置项、环境变量、工具参数或提示词通道可修改、关闭或覆盖。后续任何功能改动不得修改 `POLICY` 规则文本或移除审核调用。
 - **发布**：新增 `docs/RELEASE-2.5.md`；`scripts/sync-release.mjs` 与 `scripts/check-release.mjs` 的文档清单加入该文件，`check-release.mjs` 的必需文件加入 `lib/policy.js`；版本号同步 2.5.0。
+
+## 15. v2.6 增量契约（2026-12-28）
+
+- **版本与兼容**：版本号 2.6.0；`engines.dsh` 为 `^0.4.0-rc.1`（DSH 0.4.0-rc.1），Node `^20.19.0 || >=22.12.0`。
+- **专栏列表**：`GET /api/dsh-zhihu-digest/columns?token=&refresh=1` 返回 `{ ok:true, columns:[...] }`。需要已登录（未登录 `AUTH_REQUIRED`）；本人（不传 `token` 或等于自己）返回关注的专栏（最多 200 个，每页 20 拉取），并追加本机偏好 `prefs.json` 的 `savedColumns`（项可为字符串或 `{ id, url, title? }`，按解析后的专栏 id 去重、标注 `saved:true`；详情接口失败时保留链接并以 id 为标题）；传他人 `token` 只返回对方公开关注的专栏。本人结果按 cookie 哈希缓存 5 分钟，`refresh=1` 绕过。列项字段：`{ id, title, description, author, avatar, itemCount, followers, updatedAt, url, saved? }`。
+- **专栏条目**：`GET /api/dsh-zhihu-digest/column-items?columnId=&offset=&limit=&token=`（`id`/`url` 也可代替 `columnId`），返回 `{ ok:true, items, paging:{ offset, limit, hasMore, nextOffset, total? } }`。`columnId` 支持专栏链接、`c_xxx` 或纯数字 id；服务按每页 20 循环拉取，`limit` 默认 60、钳制 1..100。条目行直接是内容载荷（无 `row.content` 包装），规范化后与收藏夹条目同构，带 `readable` / `unreadableReason`。
+- **报告选择**：`POST /report` 新增 `columns:[{ id, mode:'whole'|'items', itemKeys:[...] }]`，与 `collections` 同构、可混用；新字段 `collections`/`columns` 任一存在时走新解析并忽略旧参数；两者都不存在时兼容 `collectionIds`/`collectionId`/`columnIds`/`columnId`（整列/整夹）与顶层 `itemKeys`/`articleIds` 过滤。显式逐篇优先、整列/整夹按请求顺序补位，全局去重，档位上限不变（精简 40 / 正常 70 / 详尽 120），超出记入 `stats.ignored`；`meta` 记录所选专栏名称。选择为空报 `INVALID_SELECTION`。
+- **引用问答**：`POST /ask` 的 `itemKeys` 可来自专栏文章（`article:<id>`），仍为 1–8 篇、去重；面板展开的专栏条目提供同款「引用」按钮。
+- **工具**：`zhihu_digest` 新增 `columns`（列出关注的专栏/本机收藏的专栏，可选 `token`）与 `column_items`（`columnId`、`offset`、`limit`，可选 `token`），`report` 新增 `columns`；共 22 个动作。
+- **面板**：新增「选择专栏（关注 / 收藏）」区域：本人可粘贴专栏链接或 id 保存到 `prefs.json` 的 `savedColumns`，标注「本机收藏」并可移除；他人不显示输入框。整列/逐篇混选，逐篇每页 20、加载更多；视频或无正文条目禁用并说明原因。切换用户清空逐篇/专栏选择，刷新保留仍存在的整夹/整列选择并清空逐篇选择；专栏列表缓存 5 分钟，「刷新」绕过。
+- **locale**：三处 i18n 同步，zh/en 展平各 288 键（ui 285 + meta 3），键集合一致。
+- **发布**：新增 `docs/RELEASE-2.6.md`；`scripts/sync-release.mjs` 与 `scripts/check-release.mjs` 的文档清单加入该文件；`dist-github/package.json` 仅同步版本相关字段（`version`、`engines.dsh`），不扩大功能改动；版本号同步 2.6.0。
